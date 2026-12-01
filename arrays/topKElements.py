@@ -3,7 +3,7 @@ class Solution:
 
         # store counts in hashmap (key: num, val: counts)
         counts = {}
-        frequencies = [[] for x in range(len(nums))]
+        frequencies = [[] for x in range(len(nums) + 1)]
 
         for num in nums:
             counts[num] = 1 + counts.get(num, 0)

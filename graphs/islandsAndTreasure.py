@@ -5,39 +5,45 @@ class Solution:
     def islandsAndTreasure(self, grid: List[List[int]]) -> None:
 
         ROWS, COLS = len(grid), len(grid[0])
-        visited = set()  # (r,c)
+        visit = set()  # already calculated
         q = collections.deque()
 
-        # add all treasures to queue
+        # add all treasures to the queue
         for r in range(ROWS):
             for c in range(COLS):
                 if grid[r][c] == 0:
+                    visit.add((r, c))
                     q.append((r, c))
-                    visited.add((r, c))
 
-        def addRoom(r, c):
+        def visitCell(r, c):
+            # check conditions
             if (
                 r < 0
-                or r >= ROWS
+                or r == ROWS
                 or c < 0
-                or c >= COLS
-                or (r, c) in visited
+                or c == COLS
                 or grid[r][c] == -1
+                or (r, c) in visit
             ):
                 return
 
-            visited.add((r, c))
+            # mark as visited
+            visit.add((r, c))
+
+            # append to queue - continue from this for next layer
             q.append((r, c))
 
-        # BFS one layer at a time from treasures
         dist = 0
+        # Simultaneous BFS from all (mark one layer at a time)
         while q:
+            # all cells at dist from treasure
             for i in range(len(q)):
                 r, c = q.popleft()
                 grid[r][c] = dist
 
-                addRoom(r + 1, c)
-                addRoom(r - 1, c)
-                addRoom(r, c + 1)
-                addRoom(r, c - 1)
+                visitCell(r + 1, c)
+                visitCell(r - 1, c)
+                visitCell(r, c + 1)
+                visitCell(r, c - 1)
+            # increment layer
             dist += 1

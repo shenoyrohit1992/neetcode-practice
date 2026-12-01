@@ -23,7 +23,11 @@ class Solution:
                 countList[ord(c) - ord("a")] += 1
 
             anagrapMap[tuple(countList)].append(s)
-        return anagrapMap.values()
+
+        output = []
+        for _, v in anagrapMap.items():
+            output.append(v)
+        return output
 
 
 s = Solution()
